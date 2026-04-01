@@ -119,7 +119,7 @@ fun VisionScreen(
                         modelName = "SmolVLM 256M (~365 MB)",
                         isDownloading = modelService.isVLMDownloading,
                         isLoading = modelService.isVLMLoading,
-                        isLoaded = modelService.isVLMLoaded,
+                        isLoaded = false,
                         downloadProgress = modelService.vlmDownloadProgress,
                         onLoadClick = { modelService.downloadAndLoadVLM() }
                     )
