@@ -247,7 +247,7 @@ class FloatingBallService : Service() {
                     "Answer briefly in max 2 sentences: \"$command\""
                 )
                 Handler(Looper.getMainLooper()).post { showToast(ai) }
-                AppAutomationService.handleCommand(applicationContext, ai)
+
             } catch (e: Exception) {
                 Handler(Looper.getMainLooper()).post {
                     showToast("Try: 'what is AI' • 'open maps' • 'any meetings?'")

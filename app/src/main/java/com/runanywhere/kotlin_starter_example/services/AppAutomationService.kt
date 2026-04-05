@@ -211,15 +211,22 @@ object AppAutomationService {
         val number = MY_CONTACTS[name.lowercase()]
         if (!number.isNullOrBlank()) {
             try {
-                val i = Intent(Intent.ACTION_VIEW,
+                val intent = Intent(Intent.ACTION_VIEW,
                     Uri.parse("https://api.whatsapp.com/send?phone=$number")).apply {
-                    setPackage("com.whatsapp"); flags = Intent.FLAG_ACTIVITY_NEW_TASK }
-                if (i.resolveActivity(context.packageManager) != null) { context.startActivity(i); return }
-            } catch (_: Exception) {}
+                    setPackage("com.whatsapp")
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                }
+                // Don't use resolveActivity — just try/catch startActivity directly
+                context.startActivity(intent)
+                return
+            } catch (e: Exception) {
+                Log.e(TAG, "WhatsApp deep link failed: ${e.message}")
+            }
         }
+        // Fallback: open WhatsApp directly
         launchPkg(context, "com.whatsapp")
         if (name.isNotBlank()) Handler(Looper.getMainLooper()).postDelayed({
-            Toast.makeText(context,"Search '$name' in WhatsApp",Toast.LENGTH_LONG).show()
+            Toast.makeText(context, "Search '$name' in WhatsApp", Toast.LENGTH_LONG).show()
         }, 1500)
     }
 

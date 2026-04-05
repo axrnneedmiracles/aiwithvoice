@@ -78,19 +78,11 @@ class MainActivity : ComponentActivity() {
         ONNX.register(priority = 100)
         ModelService.registerDefaultModels()
 
+
         // Auto download LLM in background
-        lifecycleScope.launch(Dispatchers.IO) {
-            try {
-                RunAnywhere.downloadModel(ModelService.LLM_MODEL_ID).collect { p ->
-                    Log.d(TAG, "LLM: ${(p.progress * 100).toInt()}%")
-                }
-                RunAnywhere.loadLLMModel(ModelService.LLM_MODEL_ID)
-                isSdkReady = true
-                Log.d(TAG, "✅ LLM ready!")
-            } catch (e: Exception) {
-                Log.e(TAG, "LLM failed: ${e.message}")
-            }
-        }
+        // Remove the lifecycleScope.launch block for LLM download.
+// ModelService (via viewModel) handles it when the user clicks Load,
+// or you can auto-trigger it after setContent via a LaunchedEffect in HomeScreen.
 
         // Notification access
         val listeners = Settings.Secure.getString(contentResolver, "enabled_notification_listeners")
@@ -124,6 +116,7 @@ fun RunAnywhereApp() {
     NavHost(navController = navController, startDestination = "home") {
         composable("home") {
             HomeScreen(
+                modelService = modelService,
                 onNavigateToChat = { navController.navigate("chat") },
                 onNavigateToSTT = { navController.navigate("stt") },
                 onNavigateToTTS = { navController.navigate("tts") },

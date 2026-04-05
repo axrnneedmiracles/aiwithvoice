@@ -1,5 +1,6 @@
 package com.runanywhere.kotlin_starter_example.ui.screens
-
+import androidx.compose.runtime.LaunchedEffect
+import com.runanywhere.kotlin_starter_example.services.ModelService
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -33,8 +34,11 @@ fun HomeScreen(
     onNavigateToVision: () -> Unit,
     onNavigateToNotifications: () -> Unit,
     onNavigateToCalendar: () -> Unit,
+    modelService: ModelService,
     modifier: Modifier = Modifier
-) {
+) {LaunchedEffect(Unit) {
+    modelService.downloadAndLoadLLM()
+}
     Box(
         modifier = modifier.fillMaxSize().background(
             Brush.linearGradient(colors = listOf(PrimaryDark, Color(0xFF0F1629), PrimaryMid))
